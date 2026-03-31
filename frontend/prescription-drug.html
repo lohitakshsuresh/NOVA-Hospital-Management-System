@@ -1,0 +1,33 @@
+<h2>Add Drug to Prescription</h2>
+
+<input id="prescriptionId" placeholder="Prescription ID" /><br />
+<input id="companyName" placeholder="Company Name" /><br />
+<input id="drugName" placeholder="Drug Name" /><br />
+<input id="quantity" placeholder="Quantity" /><br />
+
+<button onclick="addDrug()">Add Drug</button>
+
+<script>
+  async function addDrug() {
+    // 1️⃣ Read inputs safely
+    const prescription_id = document.getElementById("prescriptionId").value;
+    const company = document.getElementById("companyName").value;
+    const drug = document.getElementById("drugName").value;
+    const quantity = Number(document.getElementById("quantity").value);
+
+    // 2️⃣ Send to backend
+    const res = await fetch("http://localhost:3000/prescription-drug/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prescription_id,
+        company,
+        drug,
+        quantity,
+      }),
+    });
+
+    const data = await res.json();
+    alert(data.error || "Drug added to prescription");
+  }
+</script>

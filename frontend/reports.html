@@ -1,0 +1,40 @@
+<h2>Reports</h2>
+
+<h4>Patient Prescription Report</h4>
+<input id="patientId" placeholder="Patient Aadhar" /><br />
+<input id="fromDate" type="date" />
+<input id="toDate" type="date" /><br />
+<button onclick="loadReport()">Get Report</button>
+
+<table border="1" id="tbl"></table>
+
+<script>
+  async function loadReport() {
+    // 1️⃣ Read inputs safely
+    const pid = document.getElementById("patientId").value;
+    const from = document.getElementById("fromDate").value;
+    const to = document.getElementById("toDate").value;
+    const tbl = document.getElementById("tbl");
+
+    // 2️⃣ Call backend
+    const res = await fetch(
+      `http://localhost:3000/reports/patient/${pid}?from=${from}&to=${to}`
+    );
+
+    const data = await res.json();
+
+    // 3️⃣ Render table
+    tbl.innerHTML =
+      "<tr><th>Doctor</th><th>Date</th><th>Drug</th><th>Qty</th></tr>";
+
+    data.forEach((r) => {
+      tbl.innerHTML += `
+        <tr>
+          <td>${r.doctor_id}</td>
+          <td>${r.prescription_date}</td>
+          <td>${r.drug}</td>
+          <td>${r.quantity}</td>
+        </tr>`;
+    });
+  }
+</script>

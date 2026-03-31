@@ -1,0 +1,32 @@
+<h2>Pharmacy</h2>
+
+<h4>Add Pharmacy</h4>
+<input id="pharmacyName" placeholder="Name" /><br />
+<input id="pharmacyAddress" placeholder="Address" /><br />
+<input id="pharmacyPhone" placeholder="Phone" /><br />
+<button onclick="addPharmacy()">Add</button>
+
+<script>
+  async function addPharmacy() {
+    // 1️⃣ Read user input safely
+    const name = document.getElementById("pharmacyName").value;
+    const address = document.getElementById("pharmacyAddress").value;
+    const phone = document.getElementById("pharmacyPhone").value;
+
+    // 2️⃣ Send to backend
+    const res = await fetch("http://localhost:3000/pharmacy/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        address,
+        phone,
+      }),
+    });
+
+    const data = await res.json();
+    console.log(data);
+
+    alert("Pharmacy added");
+  }
+</script>

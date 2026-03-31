@@ -1,0 +1,31 @@
+<h2>Drugs</h2>
+
+<input id="company" placeholder="Company Name" /><br />
+<input id="trade" placeholder="Trade Name" /><br />
+<input id="formula" placeholder="Formula" /><br />
+<button onclick="addDrug()">Add</button>
+
+<script>
+  async function addDrug() {
+    // 1️⃣ Read user input safely
+    const company = document.getElementById("company").value;
+    const trade = document.getElementById("trade").value;
+    const formula = document.getElementById("formula").value;
+
+    // 2️⃣ Send to backend
+    const res = await fetch("http://localhost:3000/drug/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        company,
+        trade,
+        formula,
+      }),
+    });
+
+    const data = await res.json();
+    console.log(data);
+
+    alert("Drug added");
+  }
+</script>

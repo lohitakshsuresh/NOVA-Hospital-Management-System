@@ -1,0 +1,65 @@
+<h2>Pharmacy Stock</h2>
+
+<h4>Add Stock</h4>
+<input id="addPid" placeholder="Pharmacy ID" /><br />
+<input id="addCompany" placeholder="Company" /><br />
+<input id="addDrug" placeholder="Drug" /><br />
+<input id="addPrice" placeholder="Price" /><br />
+<input id="addStock" placeholder="Stock" /><br />
+<button onclick="addStock()">Add</button>
+
+<hr />
+
+<h4>Delete Stock</h4>
+<input id="delPid" placeholder="Pharmacy ID" /><br />
+<input id="delCompany" placeholder="Company" /><br />
+<input id="delDrug" placeholder="Drug" /><br />
+<button onclick="deleteStock()">Delete</button>
+
+<p><i>Deletion may fail if minimum 10 drugs constraint is violated.</i></p>
+
+<script>
+  async function addStock() {
+    // ✅ read inputs safely
+    const pid = document.getElementById("addPid").value;
+    const company = document.getElementById("addCompany").value;
+    const drug = document.getElementById("addDrug").value;
+    const price = Number(document.getElementById("addPrice").value);
+    const stock = Number(document.getElementById("addStock").value);
+
+    const res = await fetch("http://localhost:3000/stock/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        pid,
+        company,
+        drug,
+        price,
+        stock,
+      }),
+    });
+
+    const data = await res.json();
+    alert(data.error || "Stock added");
+  }
+
+  async function deleteStock() {
+    // ✅ read inputs safely
+    const pharmacy_id = document.getElementById("delPid").value;
+    const company = document.getElementById("delCompany").value;
+    const drug = document.getElementById("delDrug").value;
+
+    const res = await fetch("http://localhost:3000/stock/delete", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        pharmacy_id,
+        company,
+        drug,
+      }),
+    });
+
+    const data = await res.json();
+    alert(data.error || "Stock deleted");
+  }
+</script>

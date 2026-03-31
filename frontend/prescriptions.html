@@ -1,0 +1,31 @@
+<h2>Prescriptions</h2>
+
+<input id="doctorAadhar" placeholder="Doctor Aadhar" /><br />
+<input id="patientAadhar" placeholder="Patient Aadhar" /><br />
+<input id="prescriptionDate" type="date" /><br />
+<button onclick="addPrescription()">Add Prescription</button>
+
+<script>
+  async function addPrescription() {
+    // 1️⃣ Read input safely
+    const doctor = document.getElementById("doctorAadhar").value;
+    const patient = document.getElementById("patientAadhar").value;
+    const date = document.getElementById("prescriptionDate").value;
+
+    // 2️⃣ Send to backend
+    const res = await fetch("http://localhost:3000/prescriptions/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        doctor,
+        patient,
+        date,
+      }),
+    });
+
+    const data = await res.json();
+    console.log(data);
+
+    alert("Prescription added");
+  }
+</script>
